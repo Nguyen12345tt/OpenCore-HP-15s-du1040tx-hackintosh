@@ -154,7 +154,7 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 ## Installation Steps
 
 ### Downloading OSX Image
-- Click to OneDrive link and download it.
+- Click to Google Drive link and download it.
   - [Seoquia](https://drive.google.com/file/d/1ro8m1TrNJXmcWPsZOnEDKavu-gqhJm3l/view)
   - [Sonoma](https://drive.google.com/file/d/1QwXaDNc-YXUEEJxK2V1TewL5ZsfsE2UB/view)
   - [Ventura](https://drive.google.com/file/d/1QjbxYWEWK45FCbi8EUJj3skgocEKJVj7/view)
