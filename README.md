@@ -124,19 +124,35 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 ## Changelog
 
 <details open>
-<summary>2026-12-05 (v1.0.6)</summary>
-
+<summary>2026-12-06 (v1.0.6)</summary>
+  
 - <b>Added</b>
   - ACPI - Add
     - `SSDT-XOSI.aml`: Spoofs macOS as Windows to enable the internal `HS10` USB port for Bluetooth.
   - ACPI - Patch
     - `_OSI` to `XOSI` rename patch.
   - Kernel - Add
-    - `AirportRTL.kext`: Native macOS Wi-Fi driver for Realtek RTL8821CE.
     - `RealtekBluetoothFirmware.kext`: Firmware uploader for Realtek RTL8821CE Bluetooth.
+
+
+</details>
+
+<details open>
+<summary>2026-12-05 </summary>
+
 - <b>Changed</b>
   - Updated OpenCore bootloader to `1.0.6` and essential kexts to the latest versions.
+- <b>Added</b>
+  - `AirportRTL.kext`: Native macOS Wi-Fi driver for Realtek RTL8821CE.
+
+</details>
+
+<details open>
+<summary>2026-12-04</summary>
+
 - <b>Removed</b>
+  - ACPI - Add
+    - `SSDT-Disable_WiFi_RP10.aml`: No longer needed since the internal Realtek RTL8821CE Wi-Fi card is now enabled and supported natively.
   - Kernel - Add
     - `RtWlanU.kext` & `RtWlanU1827.kext`: No longer needed since native RTL8821CE Wi-Fi is now supported.
 
@@ -148,31 +164,31 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 - <b>Added</b>
   - Kernel
     - Add
-      - RtWlanU: USB Wi-Fi Adapter for macOS.
-      - RtWlanU1827: USB Wi-Fi Adapter for macOS.
+      - `RtWlanU`: USB Wi-Fi Adapter for macOS.
+      - `RtWlanU1827`: USB Wi-Fi Adapter for macOS.
 - <b>Changed</b>
   - Kernel
     - Add
-      - NVMEFix: Because macOS not supported.
+      - `NVMEFix`: Because macOS not supported.
   - NVRAM
     - 7C436110-AB2A-4BBB-A880-FE41995C9F82
       - csr-active-config
-        - 03080000 for USB Wi-Fi Adapter.
+        - `03080000` for USB Wi-Fi Adapter.
 - <b>Removed</b>
   - ACPI
     - Add
-      - SSDT-Disable-WiFi-RP05.aml: Disable WiFi-card unsupported.
+      - `SSDT-Disable-WiFi-RP05.aml`: Disable WiFi-card unsupported.
   - Kernel
     - Add
-      - USBToolBox
-      - UTBMap
+      - `USBToolBox`
+      - `UTBMap`
 </details>  
 
 ## Installation Steps
 
 ### Downloading OSX Image
 - Click to Google Drive link and download it.
-  - [Seoquia](https://drive.google.com/file/d/1ro8m1TrNJXmcWPsZOnEDKavu-gqhJm3l/view)
+  - [Sequoia](https://drive.google.com/file/d/1ro8m1TrNJXmcWPsZOnEDKavu-gqhJm3l/view)
   - [Sonoma](https://drive.google.com/file/d/1QwXaDNc-YXUEEJxK2V1TewL5ZsfsE2UB/view)
   - [Ventura](https://drive.google.com/file/d/1QjbxYWEWK45FCbi8EUJj3skgocEKJVj7/view)
   - [Monterey](https://drive.google.com/file/d/1D2qMqzDi72akHkLBa6r1EKT_DXHIDs47/view)
@@ -194,9 +210,7 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 - When you plug USB back, you can see EFI partition in "My Computer"
 - Open EFI partition.
 - Delete default files.
-- Copy downloaded EFI folder to EFI partititon.
-- Open EFI/OC and set your config file. 
-  - If you have Qualcomm Wi-Fi card. Delete default config and rename other one.
+- Copy downloaded EFI folder to EFI partition.
 - Now you can boot from USB.
 
 ### Setting BIOS Settings 
