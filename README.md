@@ -10,7 +10,7 @@
 <a href="https://www.apple.com/macos/sonoma-preview/">
   <img src="https://img.shields.io/badge/macOS-Ventura-yellow" width="170"/> </a>
 <a href="https://github.com/acidanthera/OpenCorePkg/releases">
-  <img src="https://img.shields.io/badge/OpenCore-1.0.5-9cf" width="160"/> </a>
+  <img src="https://img.shields.io/badge/OpenCore-1.0.6-9cf" width="160"/> </a>
 <a href="https://github.com/Nguyen12345tt/OpenCore-HP-15s-du1040tx-hackintosh/releases">
   <img src="https://img.shields.io/badge/release-EFI-blue.svg" width="120"/> </a>
   <a href="https://github.com/Nguyen12345tt/OpenCore-HP-15s-du1040tx-hackintosh/issues"> 
@@ -34,19 +34,18 @@ Model Name      | HP 15s-du1040tx | ✅
 CPU              | Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz Comet Lake | ✅
 RAM           | 16GB 2667 MHz DDR4 | ✅
 Internal Graphics Card | Intel(R) UHD Graphics (1536 MB) | ✅
-Wi-Fi             | Realtek RTL8821CE | ❌
+Wi-Fi             | Realtek RTL8821CE | ✅
 Ethernet          | Realtek RTL8111/8168/8411 | ✅
 Audio       | Realtek ALC236 | ✅
 Touchpad | I2C TouchPad | ✅
 
   
-## Modifications  🔨
+## Modifications 🔨
 Type | Spec | Status
 :---------|:---------|:----------
-USB Wi-Fi | Tp-Link Archer T2U | ✅ 
-
-- RTL8821CE not working on macOS. We have to use Intel Wi-Fi, USB Wi-Fi and Broadcom Wi-Fi.
-- You have to install USB drivers for working USB adapter.
+Wi-Fi & Bluetooth | Realtek RTL8821CE (Native via kexts) | ✅
+- **Update (v1.0.6+):** Realtek RTL8821CE Wi-Fi and Bluetooth are now working natively on macOS using `AirportRTL.kext` and `RealtekBluetoothFirmware.kext` (with `SSDT-XOSI` enabling internal USB port `HS10`).
+- External USB Wi-Fi adapters (like TP-Link Archer T2U) are no longer required, though still supported as an alternative.
 
 ## macOS Update History
 - ✅ macOS Ventura 13.6.7 (Currently using)
@@ -63,7 +62,7 @@ Brightness control                  |  ✅
 HDMI                                |  ✅
 Audio Realtek ALC236                |  ✅
 Realtek Ethernet RTL8111            |  ✅
-TP-Link Archer T2U Wi-Fi, Handoff, SideCar, iMessage..         |  ✅
+Realtek RTL8821CE Wi-Fi & Bluetooth     |  ✅
 USB 3.0 and Type-C (with Port Map)        |  ✅
 Touchpad (14 gestures are working)   |  ✅
 Battery status   |  ✅
@@ -92,9 +91,8 @@ Kext | Info | MinKernel | MaxKernel
 [VoodooI2CHID](https://github.com/VoodooI2C/VoodooI2C) | Can be used with I2C/USB Touchscreens and Trackpads.|
 [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys) | Automatic handling of brightness keys based on ACPI Specification.|
 [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X) | OS X open source driver for the Realtek RTL8111/8168 family. |  
-[RtWlanU](https://github.com/chris1111/Wireless-USB-OC-Big-Sur-Adapter) | USB Wi-Fi adapter. |  |  
-[RtWlanU1827](https://github.com/chris1111/Wireless-USB-OC-Big-Sur-Adapter) | USB Wi-Fi adapter. |  |  
-[HoRNDIS9.2](https://github.com/jwise/HoRNDIS) | Android USB Tethering. |   
+[AirportRTL](https://github.com/souissiak1-maker/AirportRTW) | Native macOS Wi-Fi driver for Realtek RTL8821CE. |
+[RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) | Uploads firmware for Realtek RTL8821CE Bluetooth on macOS. |
 [UTBMap](https://github.com/USBToolBox/tool) | Kext to inject mapped USB ports |  
 [USBToolBox](https://github.com/USBToolBox/kext) | Kext on UTBMap |
   
@@ -110,7 +108,7 @@ SSDT | Info | Status
 [SSDT-SBUS-MCHC](https://dortania.github.io/Getting-Started-With-ACPI/Universal/smbus.html) | Fixes System Management Bus and Memory Controller in macOS. | Functional
 [SSDT-RTCAWAC](https://dortania.github.io/Getting-Started-With-ACPI/Universal/awac.html) | SSDT-AWAC tries to re-enable the old RTC clock that is compatible with macOS, while SSDT-RTC0 will instead create a "fake" RTC clock if there is no legacy one to enable. | Functional
 [SSDT-ALS0](https://github.com/Acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-ALS0.dsl) | Enabling Ambient Light Sensor with macOS 10.15 or later. | Optional
-[SSDT-Disable_WiFi_RP10](https://github.com/Nguyen12345tt/OpenCore-HP-15s-du1040tx-hackintosh/blob/main/ACPI/SSDT-Disable_WiFi_RP10.aml) | Disabling unsupported Wi-Fi Card on MacOS. | Optional
+[SSDT-XOSI](https://dortania.github.io/Getting-Started-With-ACPI/Universal/osi.html) | Spoofs macOS as Windows to enable the internal `HS10` USB port for Bluetooth. | Functional
 
 ## boot-args Used
 boot-arg | Info
@@ -124,6 +122,25 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 -vi2c-force-polling | Enable I2C trackpad.
 
 ## Changelog
+
+<details open>
+<summary>2026-12-05 (v1.0.6)</summary>
+
+- <b>Added</b>
+  - ACPI - Add
+    - `SSDT-XOSI.aml`: Spoofs macOS as Windows to enable the internal `HS10` USB port for Bluetooth.
+  - ACPI - Patch
+    - `_OSI` to `XOSI` rename patch.
+  - Kernel - Add
+    - `AirportRTL.kext`: Native macOS Wi-Fi driver for Realtek RTL8821CE.
+    - `RealtekBluetoothFirmware.kext`: Firmware uploader for Realtek RTL8821CE Bluetooth.
+- <b>Changed</b>
+  - Updated OpenCore bootloader to `1.0.6` and essential kexts to the latest versions.
+- <b>Removed</b>
+  - Kernel - Add
+    - `RtWlanU.kext` & `RtWlanU1827.kext`: No longer needed since native RTL8821CE Wi-Fi is now supported.
+
+</details>
 
 <details>
 <summary>2024-12-30</summary>
