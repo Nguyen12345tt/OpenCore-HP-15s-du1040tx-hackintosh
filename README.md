@@ -211,6 +211,7 @@ igfxonln=1 | Forces all displays online, useful for resolving screen wake issues
 - Open EFI partition.
 - Delete default files.
 - Copy downloaded EFI folder to EFI partition.
+- *(Optional)* Generate your own SMBIOS (`MacBookPro16,2`) using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and fill in `PlatformInfo -> Generic` in `config.plist` if you plan to use Apple services (iMessage, FaceTime, iCloud).
 - Now you can boot from USB.
 
 ### Setting BIOS Settings 
